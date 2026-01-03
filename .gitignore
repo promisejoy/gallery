@@ -1,0 +1,31 @@
+
+$ # Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+
+# Build folders
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+bash: node_modules/: No such file or directory
+bash: npm-debug.log*: command not found
+bash: yarn-debug.log*: command not found
+bash: yarn-error.log*: command not found
+bash: .env: command not found
+bash: .env.local: command not found
+bash: dist/: No such file or directory
+bash: build/: No such file or directory
+bash: .DS_Store: command not found
+bash: Thumbs.db: command not found
+
+smart@SmartDevTechs MINGW64 ~/desktop/uchendu (master)
+$

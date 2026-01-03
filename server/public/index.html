@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uchendu Family Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container-fluid login-container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-5 col-lg-4">
+                <div class="card login-card shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="heart-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h1 class="family-title">Family Gallery</h1>
+                            <p class="family-subtitle">A private space for our precious memories</p>
+                        </div>
+
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label for="username" class="form-label fw-semibold">Family Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-users"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="username" placeholder="Enter family username" required autocomplete="username">
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <label for="password" class="form-label fw-semibold">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" placeholder="Enter family password" required autocomplete="current-password">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-warm w-100 py-3 mb-4">
+                                <span id="loginText">Enter Family Gallery</span>
+                                <span id="loginSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            </button>
+
+                            <div class="alert alert-danger d-none" id="errorAlert"></div>
+
+                            <div class="text-center pt-4 border-top">
+                                <p class="text-muted small">
+                                    Only approved family members can access this gallery.<br>
+                                    Contact a family admin for credentials.
+                                </p>
+                            </div>
+                        </form>
+
+                        <p class="text-center text-muted mt-4 small">
+                            Made with <i class="fas fa-heart text-danger"></i> for the Uchendu Family
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Screen (Initially Hidden) -->
+    <div id="galleryScreen" class="d-none">
+        <!-- Header -->
+        <header class="gallery-header">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <a class="navbar-brand" href="#">
+                        <div class="d-flex align-items-center">
+                            <div class="logo-icon me-3">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <h1 class="mb-0">Uchendu's Family Gallery</h1>
+                                <p class="mb-0 small">Our Precious Memories</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="d-flex align-items-center">
+                        <input type="file" id="fileUpload" class="d-none" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx">
+                        <button class="btn btn-warm me-3" onclick="document.getElementById('fileUpload').click()">
+                            <i class="fas fa-upload me-2"></i>
+                            <span id="uploadText">Upload File</span>
+                            <span id="uploadSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container py-5">
+            <!-- Welcome Section -->
+            <section class="text-center mb-5">
+                <h2 class="welcome-title">Welcome Back, Family!</h2>
+                <p class="welcome-subtitle">
+                    Share and preserve our precious memories together. Upload photos, videos, and documents safely.
+                </p>
+            </section>
+
+            <!-- Tabs -->
+            <div class="gallery-tabs">
+                <ul class="nav nav-tabs justify-content-center mb-4" id="galleryTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="images-tab" data-bs-toggle="tab" data-bs-target="#images">
+                            <i class="fas fa-image me-2"></i>
+                            Images <span class="badge bg-light text-dark ms-1" id="imageCount">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="videos-tab" data-bs-toggle="tab" data-bs-target="#videos">
+                            <i class="fas fa-video me-2"></i>
+                            Videos <span class="badge bg-light text-dark ms-1" id="videoCount">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Documents <span class="badge bg-light text-dark ms-1" id="docCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="galleryTabContent">
+                    <!-- Images Tab -->
+                    <div class="tab-pane fade show active" id="images" role="tabpanel">
+                        <div class="row" id="imagesGrid">
+                            <!-- Images will be loaded here -->
+                        </div>
+                        <div class="text-center py-5" id="noImages">
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                <h3>No images yet</h3>
+                                <p>Upload your first image using the upload button above.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Videos Tab -->
+                    <div class="tab-pane fade" id="videos" role="tabpanel">
+                        <div class="row" id="videosGrid">
+                            <!-- Videos will be loaded here -->
+                        </div>
+                        <div class="text-center py-5" id="noVideos">
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                <h3>No videos yet</h3>
+                                <p>Upload your first video using the upload button above.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade" id="documents" role="tabpanel">
+                        <div class="row" id="documentsGrid">
+                            <!-- Documents will be loaded here -->
+                        </div>
+                        <div class="text-center py-5" id="noDocuments">
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                <h3>No documents yet</h3>
+                                <p>Upload your first document using the upload button above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container text-center py-4">
+                <p class="mb-0">
+                    Made with <i class="fas fa-heart text-danger"></i> for the Uchendu Family • 
+                    All files are private and secure
+                </p>
+            </div>
+        </footer>
+
+        <!-- Preview Modal -->
+        <div class="modal fade" id="previewModal" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="previewTitle"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div id="previewContent"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <a id="downloadBtn" class="btn btn-outline-primary" download>
+                            <i class="fas fa-download me-2"></i>Download
+                        </a>
+                        <button class="btn btn-danger" id="deletePreviewBtn">
+                            <i class="fas fa-trash me-2"></i>Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
